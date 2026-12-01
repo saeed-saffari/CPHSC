@@ -502,6 +502,20 @@ async function selectServiceCategory(cat, btn) {
   }
 }
 
+// Open the establishment listing first; users can choose Directions within Maps.
+function servicePlaceURL(service) {
+  const entities = {amp:'&', lt:'<', gt:'>', quot:'"', '#39':"'"};
+  const text = value => String(value || '').replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) => entities[entity]);
+  const name = text(service.name), address = text(service.address);
+  let location = address;
+  if (!location && !service.place_id) {
+    try { location = new URL(service.maps_url).searchParams.get('destination') || ''; } catch {}
+  }
+  const params = new URLSearchParams({api:'1', query:[name, location].filter(Boolean).join(', ')});
+  if (service.place_id) params.set('query_place_id', service.place_id);
+  return 'https://www.google.com/maps/search/?' + params;
+}
+
 function renderServices(items) {
   const res = document.getElementById("serviceResults");
   if (!items.length) {
@@ -527,7 +541,7 @@ function renderServices(items) {
               ? `<a class="svc-web" href="${s.website}" target="_blank" rel="noopener">${iconSvg("link")} Website</a>`
               : "") +
           `</div>` +
-          `<a class="svc-map" href="${s.maps_url}" target="_blank" rel="noopener">${iconSvg("map")} Get directions</a>` +
+          `<a class="svc-map" href="${servicePlaceURL(s)}" target="_blank" rel="noopener">${iconSvg("map")} View on Google Maps</a>` +
         `</div>`
       );
     })

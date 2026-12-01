@@ -75,10 +75,10 @@
       .sort((a, b) => a.distance - b.distance || a.place_id.localeCompare(b.place_id)).slice(0, 5);
     if (!nearest.length) return fallback(path, 'Source: OpenStreetMap. The supplied Halifax-region sample has no eligible entries within 10 km.');
     const results = nearest.map(p => ({
-      name:escape(p.name), address:escape(p.address), phone:escape(p.phone), website:safeURL(p.website),
+      place_id:p.place_id, name:escape(p.name), address:escape(p.address), phone:escape(p.phone), website:safeURL(p.website),
       distance_km:Math.round(p.distance * 10) / 10,
       hours:p.regular_hours.length ? escape(p.regular_hours.join('; ') + ' (recorded ' + p.hours_last_checked + ')') : null,
-      maps_url:`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`,
+      maps_url:`https://www.google.com/maps/search/?${new URLSearchParams({api:"1",query:p.name + ", " + p.address,query_place_id:p.place_id})}`,
       source_note:'Source: supplied Halifax-region pharmacy directory (sample coverage). Listings checked ' + escape(p.last_checked) + '.',
     }));
     return new Response(JSON.stringify(results), {headers:{'Content-Type':'application/json'}});
