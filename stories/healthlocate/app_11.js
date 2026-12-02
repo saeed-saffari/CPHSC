@@ -446,9 +446,9 @@ let activeServiceCat = null;
 // Service categories
 const SERVICE_CATS = [
   { key: "pharmacy",      label: "Pharmacy",       icon: "pharmacy" },
-  { key: "mental_health", label: "Mental health & addictions",  icon: "mental" },
+  { key: "mental_health", label: "Mental Health",  icon: "mental" },
   { key: "physiotherapy", label: "Physiotherapy",  icon: "physio" },
-  { key: "walkin",        label: "Walk-in & same-day care", icon: "walkin" },
+  { key: "walkin",        label: "Walk-in Clinic", icon: "walkin" },
   { key: "laboratory",    label: "Medical labs",     icon: "lab" },
 ];
 
